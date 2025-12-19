@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع الخدمات</title>
+<style>
+body{
+font-family:Tahoma;
+background:#0d1b2a;
+color:white;
+margin:0;
+padding:20px;
+}
+.box{
+background:#1b263b;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+}
+input,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+border:none;
+}
+button{
+background:#415a77;
+color:white;
+}
+.result{color:#ffd60a;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<h2 id="title">👤 تسجيل دخول</h2>
+
+<div class="box" id="auth">
+<input id="user" placeholder="اسم المستخدم">
+<input id="pass" type="password" placeholder="كلمة المرور">
+<button onclick="register()">تسجيل</button>
+<button onclick="login()">دخول</button>
+<p class="result" id="authMsg"></p>
+</div>
+
+<div id="app" style="display:none">
+
+<div class="box">
+<h3>حاسبة الفواتير</h3>
+<input id="e" placeholder="كهربا">
+<input id="w" placeholder="مياه">
+<input id="i" placeholder="إنترنت">
+<button onclick="bills()">احسب</button>
+<p class="result" id="bRes"></p>
+</div>
+
+<div class="box">
+<h3>تحويل عملة</h3>
+<input id="egp" placeholder="جنيه">
+<button onclick="convert()">تحويل</button>
+<p class="result" id="cRes"></p>
+</div>
+
+<button onclick="logout()">تسجيل خروج</button>
+
+</div>
+
+<script>
+function register(){
+localStorage.setItem(user.value,pass.value);
+authMsg.innerText="تم التسجيل";
+}
+function login(){
+if(localStorage.getItem(user.value)==pass.value){
+auth.style.display="none";
+app.style.display="block";
+title.innerText="🔧 موقع الخدمات";
+}else authMsg.innerText="خطأ";
+}
+function bills(){
+bRes.innerText=Number(e.value)+Number(w.value)+Number(i.value)+" جنيه";
+}
+function convert(){
+cRes.innerText=(egp.value/50).toFixed(2)+" $";
+}
+function logout(){location.reload()}
+</script>
+
+</body>
+</html>
